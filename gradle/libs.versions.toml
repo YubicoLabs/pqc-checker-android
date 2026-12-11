@@ -1,11 +1,12 @@
 [versions]
-agp = "9.5.0-alpha09"
+agp = "9.5.3"
 coreKtx = "1.19.1"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
 accompanist = "0.37.3"
+yubikit = "3.4.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -19,6 +20,10 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 accompanist-drawablepainter = { group = "com.google.accompanist", name = "accompanist-drawablepainter", version.ref = "accompanist" }
+yubikit-fido-android-ui = { group = "com.yubico.yubikit", name = "fido-android-ui", version.ref = "yubikit" }
+yubikit-android = { group = "com.yubico.yubikit", name = "android", version.ref = "yubikit" }
+yubikit-piv = { group = "com.yubico.yubikit", name = "piv", version.ref = "yubikit" }
+yubikit-management = { group = "com.yubico.yubikit", name = "management", version.ref = "yubikit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

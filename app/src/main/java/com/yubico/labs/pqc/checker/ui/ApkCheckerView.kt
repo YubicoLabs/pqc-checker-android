@@ -90,7 +90,8 @@ fun ApkCheckerView(
                             modifier = Modifier
                                 .size(130.dp)
                                 .padding(16.dp),
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 16.dp,
                         )
                     }
 

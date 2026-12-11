@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">PQC Checker</string>
 
-    <string name="nav_check_apps_title">Check signed apps</string>
-    <string name="nav_check_keystore_title">Check KeyStore hardware support</string>
+    <string name="nav_check_apps_title">Check Signed Apps</string>
+    <string name="nav_check_keystore_title">Check KeyStore Hardware Support</string>
+    <string name="nav_check_keys_title">Check Security Key</string>
+    <string name="nav_check_keys_scanning_title">Present Security Key</string>
+    <string name="nav_check_keys_algorithm">Algorithm: %s</string>
 </resources>
