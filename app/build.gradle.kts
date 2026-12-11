@@ -51,6 +51,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.accompanist.drawablepainter)
 
+    implementation(libs.yubikit.android)
+    implementation(libs.yubikit.management)
+    implementation(libs.yubikit.fido.android.ui)
+    implementation(libs.yubikit.piv)
+
     androidTestImplementation(platform(libs.androidx.compose.bom))
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)

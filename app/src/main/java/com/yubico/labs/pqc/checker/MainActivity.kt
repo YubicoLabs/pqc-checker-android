@@ -31,11 +31,14 @@ import com.yubico.labs.pqc.checker.ui.ApkCheckerView
 import com.yubico.labs.pqc.checker.ui.ApkCheckerViewModel
 import com.yubico.labs.pqc.checker.ui.KeyStoreCheckerView
 import com.yubico.labs.pqc.checker.ui.KeyStoreCheckerViewModel
+import com.yubico.labs.pqc.checker.ui.SecurityKeyCheckerView
+import com.yubico.labs.pqc.checker.ui.SecurityKeyCheckerViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val keystoreVm: KeyStoreCheckerViewModel by viewModels()
     private val apkVm: ApkCheckerViewModel by viewModels()
+    private val keyVm: SecurityKeyCheckerViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +49,11 @@ class MainActivity : ComponentActivity() {
             val apkIsScanning by apkVm.isScanning.collectAsState()
             val apkStatus by apkVm.status.collectAsState()
 
-            val pagerState = rememberPagerState(initialPage = 1) { 2 }
+            val credentials by keyVm.status.collectAsState()
+            val notice by keyVm.notice.collectAsState()
+            val scanningForKeys by keyVm.isScanning.collectAsState()
+
+            val pagerState = rememberPagerState(initialPage = 0) { 3 }
 
             PostQuantumCryptographyCheckerTheme {
                 Scaffold(
@@ -62,7 +69,17 @@ class MainActivity : ComponentActivity() {
                         state = pagerState,
                     ) { page ->
                         when (page) {
-                            0 -> KeyStoreCheckerView(
+                            0 -> SecurityKeyCheckerView(
+                                innerPadding = innerPadding,
+                                isScanning = scanningForKeys,
+                                credentials = credentials,
+                                notice = notice,
+                                onCheckKeyCredentials = {
+                                    keyVm.checkSecurityKeyCredentials(this@MainActivity)
+                                },
+                            )
+
+                            1 -> KeyStoreCheckerView(
                                 innerPadding = innerPadding,
                                 status = keystoreStatus,
                                 onCheck = { toSign ->
@@ -70,7 +87,7 @@ class MainActivity : ComponentActivity() {
                                 },
                             )
 
-                            1 -> ApkCheckerView(
+                            2 -> ApkCheckerView(
                                 innerPadding = innerPadding,
                                 isScanning = apkIsScanning,
                                 apks = apkStatus,
@@ -100,6 +117,10 @@ fun PqcTopBar(
     pagerState: PagerState,
 ) {
     val scope = rememberCoroutineScope()
+    val currentPage = pagerState.currentPage
+
+    val currentPageTint = MaterialTheme.colorScheme.primary
+    val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
 
     TopAppBar(
         title = { Text(stringResource(R.string.app_name)) },
@@ -109,12 +130,16 @@ fun PqcTopBar(
                     scope.launch {
                         pagerState.animateScrollToPage(0)
                     }
-                }
+                },
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_key_store),
+                    painter = painterResource(R.drawable.ic_security_key),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = if (currentPage == 0) {
+                        currentPageTint
+                    } else {
+                        tint
+                    }
                 )
             }
             IconButton(
@@ -125,28 +150,34 @@ fun PqcTopBar(
                 }
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_apk),
+                    painter = painterResource(R.drawable.ic_key_store),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = if (currentPage == 1) {
+                        currentPageTint
+                    } else {
+                        tint
+                    }
                 )
             }
-            val context = LocalContext.current
             IconButton(
                 onClick = {
-                    context.startActivity(
-                        Intent(
-                            Intent.ACTION_VIEW,
-                            "https://demo.yubico.com/webauthn-developers".toUri()
-                        )
-                    )
+                    scope.launch {
+                        pagerState.animateScrollToPage(2)
+                    }
                 }
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_webauthn),
+                    painter = painterResource(R.drawable.ic_apk),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = if (currentPage == 2) {
+                        currentPageTint
+                    } else {
+                        tint
+                    }
                 )
             }
+
+            val context = LocalContext.current
             IconButton(
                 onClick = {
                     context.startActivity(
