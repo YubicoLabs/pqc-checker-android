@@ -5,8 +5,7 @@ Post Quantum Cryptography Checker
 
 See the current state of post quantum cryptography on your phone, all through this app.
 
-This app offers 4 modes: native public key infrastructure, application signature checking, webauthn in web, and websites
-tls checking. Use the top icons to select the different modes.
+This app offers 4 modes: security key credential algorithm checking, native public key infrastructure, application signature checking and webauthn in web checking. Use the top icons to select the different modes.
 
 <table>
   <tr>
@@ -14,6 +13,7 @@ tls checking. Use the top icons to select the different modes.
     <td><img width="200" src="screenshots/apk.png"/></td>
     <td><img width="200" src="screenshots/web.png"/></td>
     <td><img width="200" src="screenshots/tls.png"/></td>
+    <td><img width="200" src="screenshots/pqc-security-key.png"/> 🆕</td>
   </tr>
 </table>
 
